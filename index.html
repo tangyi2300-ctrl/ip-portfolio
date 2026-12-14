@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>唐懿 · 二奢 IP 编导作品集</title>
+  <style>
+    :root {
+      --bg: #f4f1eb;
+      --bg-deep: #ece7de;
+      --surface: #ffffff;
+      --dark: #131210;
+      --dark-2: #1d1b18;
+      --ink: #161513;
+      --ink-2: #524e47;
+      --ink-3: #8c857b;
+      --line: rgba(22, 21, 19, 0.10);
+      --line-strong: rgba(22, 21, 19, 0.18);
+      --gold: #a67c46;
+      --gold-light: #d7b789;
+      --gold-bg: rgba(166, 124, 70, 0.09);
+      --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif CN", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* 顶部阅读进度条 */
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      z-index: 120;
+      transition: width 0.08s linear;
+    }
+
+    /* 顶部极简导航 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(244, 241, 235, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .brand-role {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .top-nav::-webkit-scrollbar { display: none; }
+    .top-nav a {
+      text-decoration: none;
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: color 0.2s, background 0.2s;
+    }
+    .top-nav a:hover,
+    .top-nav a.active {
+      color: var(--ink);
+      background: rgba(22, 21, 19, 0.06);
+    }
+    .btn-print {
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #f8f5ef;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 7px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .btn-print:hover {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    /* 策展级 Hero 封面 */
+    .hero-wrap {
+      max-width: 1260px;
+      margin: 28px auto 0;
+      padding: 0 28px;
+    }
+    .hero {
+      background: radial-gradient(circle at 82% 18%, rgba(196, 152, 92, 0.22) 0%, rgba(19, 18, 16, 0) 48%),
+                  linear-gradient(135deg, #131210 0%, #201d19 56%, #151412 100%);
+      color: #f7f4ee;
+      border-radius: 28px;
+      padding: 56px 56px 48px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(19, 18, 16, 0.18);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 48px;
+      align-items: end;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 22px;
+    }
+    .hero-eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--gold-light);
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+      color: #fcfaf6;
+    }
+    .hero h1 span {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+    .hero-sub {
+      font-size: 15px;
+      color: rgba(247, 244, 238, 0.76);
+      max-width: 600px;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero-chip {
+      font-size: 12px;
+      color: rgba(247, 244, 238, 0.86);
+      border: 1px solid rgba(215, 183, 137, 0.26);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* Hero 右侧数据策展盒 */
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(215, 183, 137, 0.20);
+      border-radius: 20px;
+      padding: 24px 26px;
+      backdrop-filter: blur(10px);
+    }
+    .hero-panel-title {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      justify-content: space-between;
+    }
+    .kpi-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 20px;
+    }
+    .kpi-num {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: #fcfaf6;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+    .kpi-num em {
+      font-style: normal;
+      font-size: 15px;
+      color: var(--gold-light);
+      margin-left: 2px;
+    }
+    .kpi-desc {
+      font-size: 12px;
+      color: rgba(247, 244, 238, 0.62);
+    }
+
+    /* 主内容区 */
+    .main {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 44px 28px 96px;
+    }
+
+    /* 章节排版 */
+    .section {
+      padding: 44px 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 68px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .section:first-child { border-top: none; padding-top: 12px; }
+    .section.visible { opacity: 1; transform: translateY(0); }
+
+    .sec-header {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+      margin-bottom: 28px;
+      align-items: start;
+    }
+    .sec-index {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .sec-title {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+    .sec-lead {
+      font-size: 14.5px;
+      color: var(--ink-2);
+      line-height: 1.85;
+      max-width: 780px;
+      padding-top: 22px;
+    }
+    .sec-lead strong { color: var(--ink); font-weight: 600; }
+
+    /* 画廊卡片 */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+    .frame-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .frame-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 44px rgba(19, 18, 16, 0.08);
+    }
+    .frame-media {
+      background: #fbfaf8;
+      cursor: zoom-in;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .frame-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .frame-card:hover .frame-media img { transform: scale(1.012); }
+    .frame-media.phone {
+      background: #ffffff;
+      padding: 0;
+    }
+    .frame-media.phone img {
+      width: 100%;
+      height: auto;
+      max-height: none;
+      object-fit: contain;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .frame-body {
+      padding: 16px 20px;
+      border-top: 1px solid var(--line);
+      background: #fff;
+    }
+    .frame-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .frame-sub {
+      font-size: 12.5px;
+      color: var(--ink-3);
+      line-height: 1.55;
+    }
+
+    /* 交互式 Tab 切换条（竞品分析 & 爆款复盘） */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--bg-deep);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      background: var(--dark);
+      color: #f8f5ef;
+      box-shadow: 0 4px 12px rgba(19, 18, 16, 0.16);
+    }
+    .tab-panel { display: none; animation: fadeIn 0.3s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .link-subtle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid rgba(166, 124, 70, 0.35);
+      background: var(--gold-bg);
+      padding: 7px 15px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+    .link-subtle:hover {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    /* 爆款复盘双栏策展布局（左竖屏实拍 + 右深度编导复盘） */
+    .case-stage {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 10px 30px rgba(19, 18, 16, 0.04);
+    }
+    .case-visual {
+      background: #f8f7f4;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .case-visual img {
+      width: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      border-radius: 10px;
+      cursor: zoom-in;
+    }
+    .case-visual-link {
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold);
+      background: #fff;
+      border: 1px solid rgba(166, 124, 70, 0.35);
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: all 0.2s;
+    }
+    .case-visual-link:hover {
+      background: var(--gold);
+      color: #fff;
+    }
+    .case-content { display: flex; flex-direction: column; gap: 16px; }
+    .case-head {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .case-head h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .case-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .metric-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--ink-2);
+      border: 1px solid var(--line);
+    }
+    .metric-tag.gold {
+      background: var(--gold-bg);
+      color: var(--gold);
+      border-color: rgba(166, 124, 70, 0.28);
+    }
+    .case-blocks {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .case-block {
+      background: #faf9f6;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 17px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.7;
+    }
+    .case-block.full {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #fbf8f2 0%, #f7f1e6 100%);
+      border-color: rgba(166, 124, 70, 0.28);
+    }
+    .case-block-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    /* 深色策展区：自研 AI 提效小工具（真实原图 + 侧边极简介绍） */
+    .tools-dark-section {
+      background: linear-gradient(145deg, #151412 0%, #1e1c18 100%);
+      color: #f6f3ec;
+      border-radius: 28px;
+      padding: 48px 44px;
+      margin-top: 24px;
+      scroll-margin-top: 76px;
+      box-shadow: 0 24px 60px rgba(19, 18, 16, 0.16);
+    }
+    .tools-dark-section .sec-header {
+      margin-bottom: 34px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      padding-bottom: 24px;
+    }
+    .tools-dark-section .sec-index { color: var(--gold-light); }
+    .tools-dark-section .sec-title { color: #fcfaf6; }
+    .tools-dark-section .sec-lead { color: rgba(246, 243, 236, 0.72); }
+    .tools-dark-section .sec-lead strong { color: #fcfaf6; }
+
+    .tool-showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .tool-row {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 32px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 20px;
+      padding: 24px;
+      align-items: center;
+    }
+    .tool-row.reverse { grid-template-columns: 1fr 1.55fr; }
+    .tool-shot {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      cursor: zoom-in;
+      background: #0e0e10;
+      transition: transform 0.25s ease;
+    }
+    .tool-shot:hover { transform: translateY(-3px); }
+    .tool-shot img { width: 100%; height: auto; display: block; }
+    .tool-info { display: flex; flex-direction: column; gap: 16px; }
+    .tool-num {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+    .tool-name {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: #fcfaf6;
+      line-height: 1.25;
+    }
+    .tool-summary {
+      font-size: 13.5px;
+      color: rgba(246, 243, 236, 0.72);
+      line-height: 1.75;
+    }
+    .tool-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tool-bullets li {
+      border-left: 2px solid var(--gold-light);
+      padding: 6px 0 6px 14px;
+      font-size: 13px;
+      color: rgba(246, 243, 236, 0.80);
+      line-height: 1.6;
+    }
+    .tool-bullets li strong {
+      display: block;
+      color: #fcfaf6;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+    .tool-meta-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tool-meta-tag {
+      font-size: 11.5px;
+      color: var(--gold-light);
+      background: rgba(215, 183, 137, 0.10);
+      border: 1px solid rgba(215, 183, 137, 0.24);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    /* 页脚 */
+    .footer {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 36px 28px 56px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+
+    /* 全屏高清灯箱 */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(12, 11, 10, 0.92);
+      backdrop-filter: blur(10px);
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 22px;
+      right: 28px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    @media screen and (max-width: 980px) {
+      .hero-grid, .sec-header, .case-stage, .tool-row, .tool-row.reverse { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .grid-2, .case-blocks { grid-template-columns: 1fr; }
+      .hero { padding: 36px 24px; }
+      .hero h1 { font-size: 30px; }
+      .tools-dark-section { padding: 32px 22px; }
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 8mm 10mm; }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        animation: none !important;
+        transition: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      .topbar, .read-progress, .lightbox, .btn-print, .tabs-bar { display: none !important; }
+      body { background: #ffffff !important; font-size: 10.5px; line-height: 1.5; }
+      .hero-wrap { margin: 0 0 12px; padding: 0; }
+      .hero { padding: 22px 24px 20px; border-radius: 14px; box-shadow: none !important; }
+      .hero-grid { display: block !important; }
+      .hero-eyebrow { margin-bottom: 6px; font-size: 9.5px; }
+      .hero h1 { font-size: 23px; margin-bottom: 6px; }
+      .hero-sub { font-size: 11px; margin-bottom: 10px; line-height: 1.55; }
+      .hero-meta-row { margin-bottom: 12px; }
+      .hero-chip { font-size: 9.5px; padding: 3px 9px; }
+      .hero-panel { padding: 10px 14px; border-radius: 10px; background: rgba(255,255,255,0.06) !important; }
+      .hero-panel-title { margin-bottom: 6px; padding-bottom: 5px; }
+      .kpi-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      .kpi-num { font-size: 17px; }
+      .kpi-desc { font-size: 9.5px; }
+      .main { padding: 0; max-width: 100%; }
+      .section {
+        opacity: 1 !important;
+        transform: none !important;
+        padding: 10px 0 12px;
+        border-top: 1px solid #e7e5e0;
+      }
+      .section:first-child { border-top: none; padding-top: 2px; }
+      /* 严防孤儿标题：标题必须紧跟下面内容 */
+      .sec-header {
+        display: block !important;
+        margin-bottom: 8px;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .sec-index { font-size: 9.5px; margin-bottom: 2px; }
+      .sec-title { font-size: 16.5px; margin-bottom: 3px; }
+      .sec-lead { padding-top: 0; font-size: 10.5px; line-height: 1.5; max-width: 100%; }
+      .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      .frame-card {
+        display: block !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        border-radius: 9px;
+        margin-bottom: 8px;
+        overflow: visible !important;
+      }
+      .frame-media { display: block !important; text-align: center; }
+      .frame-media img {
+        display: block;
+        margin: 0 auto;
+        width: auto !important;
+        max-width: 100% !important;
+        max-height: 102mm !important;
+        height: auto !important;
+      }
+      .grid-2 .frame-media img { max-height: 76mm !important; }
+      .frame-media.phone { padding: 6px; border-radius: 9px 9px 0 0; }
+      .frame-media.phone img { max-height: 82mm !important; }
+      #sec-home .frame-media.phone img { max-height: 92mm !important; }
+      #sec-audience .grid-2 { margin-bottom: 8px !important; }
+      #sec-audience .grid-2 .frame-media img { max-height: 62mm !important; }
+      #sec-audience > .frame-card .frame-media img { max-height: 96mm !important; }
+      #sec-comp { page-break-before: always; break-before: page; border-top: none; }
+      #comp-t3 .frame-media img { max-height: 128mm !important; }
+      #comp-t4 .grid-2 .frame-media img { max-height: 98mm !important; }
+      #sec-viral { page-break-before: always; break-before: page; border-top: none; }
+      #sec-viral .frame-media.phone img { max-height: 64mm !important; }
+      #sec-outline { page-break-before: always; break-before: page; border-top: none; }
+      #sec-outline .frame-media img { max-height: 92mm !important; }
+      #sec-topics .frame-media img { max-height: 92mm !important; }
+      #sec-scripts { page-break-before: always; break-before: page; border-top: none; }
+      #sec-scripts .grid-2 .frame-media img { max-height: 88mm !important; }
+      #sec-assets .grid-2 .frame-media img { max-height: 74mm !important; }
+      .frame-body { padding: 6px 9px; }
+      .frame-title { font-size: 10.5px; }
+      .frame-sub { font-size: 9px; line-height: 1.38; }
+      .tab-panel {
+        display: block !important;
+        margin-bottom: 8px;
+      }
+      .case-stage {
+        display: grid;
+        grid-template-columns: 128px 1fr;
+        padding: 10px;
+        gap: 10px;
+        border-radius: 10px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        margin-bottom: 9px;
+      }
+      .case-visual { padding: 6px; gap: 5px; border-radius: 8px; }
+      .case-visual img { max-height: 68mm !important; width: auto !important; max-width: 100% !important; }
+      .case-visual-link { font-size: 9.5px; padding: 3px 6px; }
+      .case-head { padding-bottom: 5px; }
+      .case-head h3 { font-size: 13.5px; margin-bottom: 4px; }
+      .metric-tag { font-size: 9px; padding: 2px 6px; }
+      .case-blocks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+      .case-block { padding: 6px 8px; font-size: 9.5px; line-height: 1.42; border-radius: 6px; }
+      .case-block-label { font-size: 9px; margin-bottom: 2px; }
+      /* 自研小工具整章紧凑落在一页，不劈开 */
+      .tools-dark-section {
+        page-break-before: always;
+        break-before: page;
+        padding: 16px 18px 14px;
+        border-radius: 14px;
+        box-shadow: none !important;
+        margin-top: 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .tools-dark-section .sec-header { margin-bottom: 10px; padding-bottom: 8px; }
+      .tool-showcase { display: block !important; }
+      .tool-row, .tool-row.reverse {
+        display: grid !important;
+        grid-template-columns: 1.35fr 1fr !important;
+        gap: 14px;
+        padding: 11px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+        align-items: center;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .tool-row:last-child { margin-bottom: 0; }
+      .tool-row.reverse { grid-template-columns: 1fr 1.35fr !important; }
+      .tool-shot { margin-bottom: 0; text-align: center; }
+      .tool-shot img { max-height: 78mm !important; width: auto !important; max-width: 100% !important; margin: 0 auto; }
+      .tool-info { gap: 7px; }
+      .tool-num { font-size: 9.5px; }
+      .tool-name { font-size: 15px; }
+      .tool-summary { font-size: 10px; line-height: 1.45; }
+      .tool-bullets { display: flex; flex-direction: column; gap: 5px; }
+      .tool-bullets li { font-size: 9.5px; line-height: 1.4; padding: 2px 0 2px 9px; }
+      .tool-meta-tag { font-size: 9px; padding: 2px 8px; }
+      .footer { padding: 8px 0 0; font-size: 9.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress" id="readProgress"></div>
+
+  <!-- 顶部极简导航 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-name">唐懿</span>
+        <span class="brand-role">IP Director Portfolio</span>
+      </a>
+      <nav class="top-nav" id="topNav">
+        <a href="#sec-home">多平台阵地</a>
+        <a href="#sec-audience">受众画像</a>
+        <a href="#sec-comp">竞品分析</a>
+        <a href="#sec-viral">代表爆款</a>
+        <a href="#sec-review">爆款复盘</a>
+        <a href="#sec-outline">商单大纲</a>
+        <a href="#sec-topics">选题库</a>
+        <a href="#sec-scripts">分镜脚本</a>
+        <a href="#sec-assets">素材库</a>
+        <a href="#sec-tools">自研工具</a>
+      </nav>
+      <button class="btn-print" onclick="window.print()">导出 PDF</button>
+    </div>
+  </header>
+
+  <!-- 策展级封面 -->
+  <div class="hero-wrap" id="top">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">IP Director · Luxury Resale Content</div>
+          <h1>项目总览<br/><span>「杜波波收包」</span>IP 操盘与内容</h1>
+          <p class="hero-sub">
+            深耕二手奢侈品实体门店 IP 内容操盘。负责长沙岳麓区 600㎡ 二奢展厅账号从内容策划、双竞品拆解、爆款复盘、商单大纲、分镜脚本到自研 AI 提效工具落地的全链路内容增长。
+          </p>
+          <div class="hero-meta-row">
+            <span class="hero-chip">操盘项目 · 杜波波收包</span>
+            <span class="hero-chip">长沙岳麓区 600㎡ 实体大店</span>
+            <span class="hero-chip">抖音号 20859127853</span>
+            <span class="hero-chip">点击任意图卡可全屏放大</span>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="hero-panel-title">
+            <span>Selected Highlights</span>
+            <span>核心业绩概览</span>
+          </div>
+          <div class="kpi-list">
+            <div>
+              <div class="kpi-num">1288.8<em>万</em></div>
+              <div class="kpi-desc">单条最高播放 · 15.3 万赞</div>
+            </div>
+            <div>
+              <div class="kpi-num">5.1<em>万+</em></div>
+              <div class="kpi-desc">抖音 3.7万 + 小红书 1.4万</div>
+            </div>
+            <div>
+              <div class="kpi-num">81.4<em>%</em></div>
+              <div class="kpi-desc">湖南高浓度精准本地粉盘</div>
+            </div>
+            <div>
+              <div class="kpi-num">02<em>款</em></div>
+              <div class="kpi-desc">自研桌面端 AI 提效小工具</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <main class="main">
+
+    <!-- 01 多平台主页 -->
+    <section class="section" id="sec-home">
+      <div class="sec-header">
+        <div>
+          <div class="sec-index">Chapter 01</div>
+          <h2 class="sec-title">多平台阵地</h2>
+        </div>
+        <p class="sec-lead">
+          围绕长沙 600㎡ 实体展厅与 3,000+ 现货资产，布局<strong>抖音主阵地、小红书种草号与微信视频号</strong>三端协同，兼顾本地 C2B 闲置回收与 B2C 展厅现货销售。
+        </p>
+      </div>
+      <div class="grid-3">
+        <div class="frame-card">
+          <div class="frame-media phone" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="assets/home_douyin.jpg" alt="抖音主页：杜波波收包" />
+          </div>
+          <div class="frame-body">
+            <div class="frame-title">抖音 · 杜波波收包</div>
+            <div class="frame-sub">3.7 万粉 · 46.3 万获赞｜核心流量与同城买卖双边阵地</div>
+          </div>
+        </div>
+        <div class="frame-card">
+          <div class="frame-media phone" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="assets/home_xhs.jpg" alt="小红书主页：杜波波收包" />
+          </div>
+          <div class="frame-body">
+            <div class="frame-title">小红书 · 杜波波收包</div>
+            <div class="frame-sub">1.4 万粉 · 3.2 万赞藏｜高净值女性逛柜种草与信任阵地</div>
+          </div>
+        </div>
+        <div class="frame-card">
+          <div class="frame-media phone" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="assets/home_video.jpg" alt="微信视频号：波波收包记" />
+          </div>
+          <div class="frame-body">
+            <div class="frame-title">微信视频号 · 波波收包记</div>
+            <div class="frame-sub">熟人社交裂变转发，承接长沙 31–40 岁熟女客群转化</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 受众画像 -->
+    <section class="section" id="sec-audience">
+      <div class="sec-header">
+        <div>
+          <div class="sec-index">Chapter 02</div>
+          <h2 class="sec-title">受众画像与人群洞察</h2>
+        </div>
+        <p class="sec-lead">
+          账号粉丝呈现<strong>女性 84.6%、24–40 岁合计 84.8%（31–40 岁占 50.8%）、湖南本地 78.7%、苹果+华为 67.7%、高活跃 70.7%</strong>的高纯度本地熟女特征。内容策划不追逐泛娱乐流量，而是精准切入本地客群“出闲置怕被压价/拍隐私”与“进大店选包怕尴尬”的真实处境。
+        </p>
+      </div>
+      <div class="grid-2" style="margin-bottom:22px;">
+        <div class="frame-card">
+          <div class="frame-media" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="assets/audience_01_demo_crowd.jpg" alt="性别年龄与消费人群分布" />
+          </div>
+          <div class="frame-body">
+            <div class="frame-title">性别与年龄结构</div>
+            <div class="frame-sub">女性 84.6% · 31–40 岁核心决策层占比 50.8%</div>
+          </div>
+        </div>
+        <div class="frame-card">
+          <div class="frame-media" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="assets/audience_02_price_device.jpg" alt="消费层级活跃度与设备分布" />
+          </div>
+          <div class="frame-body">
+            <div class="frame-title">活跃度与消费设备特征</div>
+            <div class="frame-sub">高活跃人群 70.7% · 苹果与华为中高端机型合计 67.7%</div>
+          </div>
+        </div>
+      </div>
+      <div class="frame-card">
+        <div class="frame-media" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="assets/audience_03_full_geo.jpg" alt="地域与城市等级分布" />
+        </div>
+        <div class="frame-body">
+          <div class="frame-title">地域与城市等级分布</div>
+          <div class="frame-sub">湖南本地强聚焦，精准辐射新一线及核心二线城市消费人群</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 竞品账号分析（交互式 Tab 面板，零飞书链接） -->
+    <section class="section" id="sec-comp">
+      <div class="sec-header">
+        <div>
+          <div class="sec-index">Chapter 03</div>
+          <h2 class="sec-title">双竞品深度拆解</h2>
+        </div>
+        <p class="sec-lead">
+          选取 2025.07–2026.09 周期内的两个核心参照系：<strong>全国头部标杆「小猴子奢品」（主号 101.9 万粉 / 5 号矩阵 205.6 万粉）</strong>与<strong>长沙同城直接竞品「古友奢品驼姐看包记」（4.4 万粉）</strong>，全部四维互动指标均为抖音实测核验，通过下方标签页可一键切换查看全表与完整拆解。
+        </p>
+      </div>
+
+      <div class="tabs-bar">
+        <div class="tabs" data-tab-group="comp">
+          <button class="tab-btn active" data-target="comp-t1">01 账号总览</button>
+          <button class="tab-btn" data-target="comp-t2">02 核心指标横评</button>
+          <button class="tab-btn" data-target="comp-t3">03 16 条爆款明细</button>
+          <button class="tab-btn" data-target="comp-t4">04 双竞品深度报告</button>
+        </div>
+        <a class="link-subtle" href="competitor_report.html" target="_blank">阅读独立网页版完整报告 ↗</a>
+      </div>
+
+      <div class="tab-panel active" id="comp-t1">
+        <div class="frame-card">
+          <div class="frame-media" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="assets/comp_table_1.jpg" alt="竞品账号总览" />
+          </div>
+          <div class="frame-body">
+            <div class="frame-title">竞品账号总览 · 小猴子奢品 5 号矩阵 × 古友奢品驼姐看包记 × 杜波波基准</div>
+            <div class="frame-sub">完整收录粉丝量、获赞量、作品数、主页签名与差异化借鉴重点</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="comp-t2">
+        <div class="frame-card">
+          <div class="frame-media" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="assets/comp_table_2_marked.jpg" alt="关键对标指标重点标注版" />
+          </div>
+          <div class="frame-body">
+            <div class="frame-title">关键对标指标重点标注版</div>
+            <div class="frame-sub">重点横评粉丝量、周期发片数（小猴子 208 条 / 驼姐 85 条）、最高单条赞、赞中位数、核心短板与杜波波反超切入点</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="comp-t3">
+        <div class="frame-card">
+          <div class="frame-media" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="assets/comp_benchmark_videos.jpg" alt="竞品达人高赞视频数据" />
+          </div>
+          <div class="frame-body">
+            <div class="frame-title">竞品达人高赞视频数据（16 条全指标实测）</div>
+            <div class="frame-sub">精选小猴子奢品 8 条 + 古友奢品驼姐 8 条，补齐全部真实点赞 / 评论 / 收藏 / 分享与逐条爆款拆解</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="comp-t4">
+        <div class="grid-2">
+          <div class="frame-card">
+            <div class="frame-media" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="assets/comp_analysis_left.jpg" alt="双竞品深度拆解报告（上）" />
+            </div>
+            <div class="frame-body">
+              <div class="frame-title">深度报告（上）· 核心结论与三方商业模式横评</div>
+              <div class="frame-sub">盈利结构、矩阵流量入口与信任杠杆对比</div>
+            </div>
+          </div>
+          <div class="frame-card">
+            <div class="frame-media" onclick="openLightbox(this.querySelector('img').src)">
+              <img src="assets/comp_analysis_right.jpg" alt="双竞品深度拆解报告（下）" />
+            </div>
+            <div class="frame-body">
+              <div class="frame-title">深度报告（下）· 受众处境、爆款精拆与反超方案</div>
+              <div class="frame-sub">编导视角 4 类人群处境、栏目配比与杜波波直接开拍反超选题</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 代表爆款 -->
+    <section class="section" id="sec-viral">
+      <div class="sec-header">
+        <div>
+          <div class="sec-index">Chapter 04</div>
+          <h2 class="sec-title">代表爆款</h2>
+        </div>
+        <p class="sec-lead">
+          兼顾泛流量破圈（1288.8 万播放）、高净值转发（转赞比 60%）与急售强信任背书的 4 条代表作品。
+        </p>
+      </div>
+      <div class="grid-4">
+        <div class="frame-card">
+          <div class="frame-media phone" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="assets/viral_01_waimai.jpg" alt="爆款 01：外卖小哥进店休息" />
+          </div>
+          <div class="frame-body">
+            <div class="frame-title">01 · 外卖小哥进店休息</div>
+            <div class="frame-sub">赞 15.3万 · 播放 1288.8万 · 5秒完播 75%</div>
+          </div>
+        </div>
+        <div class="frame-card">
+          <div class="frame-media phone" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="assets/viral_02_zhuzhou.jpg" alt="爆款 02：株洲建筑大佬收闲置" />
+          </div>
+          <div class="frame-body">
+            <div class="frame-title">02 · 株洲建筑大佬收闲置</div>
+            <div class="frame-sub">赞 4,022 · 转发 2,427（转赞比 60%）</div>
+          </div>
+        </div>
+        <div class="frame-card">
+          <div class="frame-media phone" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="assets/viral_03_hospital.jpg" alt="爆款 03：凌晨肿瘤医院出包救急" />
+          </div>
+          <div class="frame-body">
+            <div class="frame-title">03 · 凌晨肿瘤医院出包救急</div>
+            <div class="frame-sub">赞 3,823 · 收藏 471 · 急售信任标杆</div>
+          </div>
+        </div>
+        <div class="frame-card">
+          <div class="frame-media phone" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="assets/viral_04_blogger.jpg" alt="爆款 04：云围观千万粉丝博主" />
+          </div>
+          <div class="frame-body">
+            <div class="frame-title">04 · 云围观千万粉丝博主</div>
+            <div class="frame-sub">赞 3,079 · 2秒跳出 28% / 5秒完播 47%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 爆款复盘（交互式双栏策展：左实拍画面 + 右编导策划复盘） -->
+    <section class="section" id="sec-review">
+      <div class="sec-header">
+        <div>
+          <div class="sec-index">Chapter 05</div>
+          <h2 class="sec-title">爆款复盘</h2>
+        </div>
+        <p class="sec-lead">
+          以编导第一人称还原每条爆款的完整闭环：<strong>先讲人群处境与策划埋点（内容从哪来），后讲数据表现、人群验证与下一轮迭代动作</strong>。
+        </p>
+      </div>
+
+      <div class="tabs-bar">
+        <div class="tabs" data-tab-group="review">
+          <button class="tab-btn active" data-target="rev-1">复盘 01 · 外卖小哥进店休息</button>
+          <button class="tab-btn" data-target="rev-2">复盘 02 · 株洲建筑大佬</button>
+          <button class="tab-btn" data-target="rev-3">复盘 03 · 凌晨医院出包救急</button>
+        </div>
+      </div>
+
+      <!-- 复盘 01 -->
+      <div class="tab-panel active" id="rev-1">
+        <div class="case-stage">
+          <div class="case-visual">
+            <img src="assets/viral_01_waimai.jpg" alt="复盘01画面" onclick="openLightbox(this.src)" />
+            <a class="case-visual-link" href="https://www.douyin.com/video/7669657457639569381" target="_blank">打开抖音原片 ↗</a>
+          </div>
+          <div class="case-content">
+            <div class="case-head">
+              <h3>《今天的店里有位特殊的客人》</h3>
+              <div class="case-metrics">
+                <span class="metric-tag gold">播放 1288.8 万</span>
+                <span class="metric-tag">赞 15.3万 / 评 5,156 / 藏 2,139 / 转 4,519</span>
+                <span class="metric-tag">4.6 秒极短完播</span>
+                <span class="metric-tag">2秒跳出 18% · 5秒完播 75%</span>
+              </div>
+            </div>
+            <div class="case-blocks">
+              <div class="case-block">
+                <div class="case-block-label">01 选题与人群处境</div>
+                针对二奢行业最大的隐性门槛——很多普通人和本地高消费客群对“600㎡ 奢品大店”有距离感，担心“店大欺客、势利眼、进去不买会尴尬”。我抓住门店里外卖小哥进店歇脚的真实一幕，用反差场景先破除进店心理防线。
+              </div>
+              <div class="case-block">
+                <div class="case-block-label">02 开头策划（画面 / 文案）</div>
+                没有拍店面炫富，直接把镜头对准趴在门店桌上熟睡的外卖小哥和桌边黄色头盔，无声缓推；文案第一句抛悬念：“今天的店里有位特殊的客人。外卖小哥进来第一句话是：‘我太累了，能在这歇会儿吗？’”
+              </div>
+              <div class="case-block">
+                <div class="case-block-label">03 内容结构设计</div>
+                异常场景引入（特殊客人）→ 具体善意细节（递水 + 关音乐）→ 情绪共鸣（都在为生活奔波，有人在路上、有人在店里）→ 温和收尾。刻意把视频压到 4.6 秒极短画面拉满完播，同时用走心长配文拉高停留时长。
+              </div>
+              <div class="case-block">
+                <div class="case-block-label">04 用户心理与互动结果</div>
+                观众先收获“被尊重、被体谅”的情绪共鸣，顺带建立“大店不看人下菜碟、老板心善靠谱”的进店安全感；撬动 15.3 万点赞、5,156 条夸赞评论和 4,519 次转发，带动主页访问与关注。
+              </div>
+              <div class="case-block full">
+                <div class="case-block-label">05 复盘与人群验证 · 后续迭代</div>
+                单条播放 1288.8 万、涨粉 1,800–2,000 人，贡献全期 51.9% 点赞，触达大量湖南本地与城市高压打工人。但我复盘发现，这类泛正能量内容虽能立住人设，却会稀释账号的“包包”垂类标签——因此我没有盲目追拍同款，而是把它沉淀为账号的长期信任资产，后续顺势策划“为什么普通人也敢来 600㎡ 大店”等垂类内容，把泛流量洗向本地买卖客。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 复盘 02 -->
+      <div class="tab-panel" id="rev-2">
+        <div class="case-stage">
+          <div class="case-visual">
+            <img src="assets/viral_02_zhuzhou.jpg" alt="复盘02画面" onclick="openLightbox(this.src)" />
+            <a class="case-visual-link" href="https://www.douyin.com/video/7565825086130851129" target="_blank">打开抖音原片 ↗</a>
+          </div>
+          <div class="case-content">
+            <div class="case-head">
+              <h3>《家里有台飞机的株洲建筑大佬》（第371集）</h3>
+              <div class="case-metrics">
+                <span class="metric-tag gold">转赞比 60%</span>
+                <span class="metric-tag">赞 4,022 / 评 365 / 藏 722 / 转 2,427</span>
+                <span class="metric-tag">时长 6分05秒</span>
+                <span class="metric-tag">2秒跳出 24% · 5秒完播 52%</span>
+              </div>
+            </div>
+            <div class="case-blocks">
+              <div class="case-block">
+                <div class="case-block-label">01 选题与人群处境</div>
+                湖南本地高净值卖家手里压着大批闲置奢品，核心顾虑是“大额货值怕压价、跨城搬运太麻烦、怕普通二奢店吃不下”。我策划跨城上门收货题材，既满足大众对顶豪生活的猎奇，更向潜在大客证明我们的承接实力。
+              </div>
+              <div class="case-block">
+                <div class="case-block-label">02 开头策划（画面 / 文案）</div>
+                前 2 秒直接放出满桌满沙发未拆吊牌的爱马仕橙盒与大牌奢品堆成山的画面，配合高信息量钩子文案：“家里有台飞机的株洲建筑大佬，说要出一批闲置给我——千万级吊牌未扯奢品堆成山，下集揭秘地下室狠货？”
+              </div>
+              <div class="case-block">
+                <div class="case-block-label">03 内容结构设计</div>
+                飞机与成山闲置看点前置 → 跨城上门见面 → 按品类递进看货报价（衣服→鞋子→首饰→包包）→ 自然带出老客转介绍背书 → 结尾抛“下楼看地下室狠货”强悬念锁追更。
+              </div>
+              <div class="case-block">
+                <div class="case-block-label">04 用户心理与互动结果</div>
+                外围观众为猎奇和谈资转发（2,427 次，转赞比达 60%）；高净值潜在卖家直观看到“跨城免费上门、全品类识货估价、500 万内大额接货”的硬实力，带动 722 次收藏与潜在大客私信估价。
+              </div>
+              <div class="case-block full">
+                <div class="case-block-label">05 复盘与人群验证 · 后续迭代</div>
+                用 #株洲 #建筑大佬 同城地标 + 高净值标签拉高本地精准推送，最终触达人群集中在 24–40 岁湖南本地及新一线中高端消费群体，方向没有跑偏。复盘后发现一个隐患——大场面猎奇虽能拉高转发，但可能让重隐私的本地大客担心“上门被拍发抖音”；因此后续同系列我在片头/片尾补加了“不愿出镜绝对不拍，支持 VIP 私密上门”，把围观流量更好洗成高客单线索。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 复盘 03 -->
+      <div class="tab-panel" id="rev-3">
+        <div class="case-stage">
+          <div class="case-visual">
+            <img src="assets/viral_03_hospital.jpg" alt="复盘03画面" onclick="openLightbox(this.src)" />
+            <a class="case-visual-link" href="https://www.douyin.com/video/7550532819174296889" target="_blank">打开抖音原片 ↗</a>
+          </div>
+          <div class="case-content">
+            <div class="case-head">
+              <h3>《凌晨医院姐妹出包救急，波波泪目主动加钱》（第333集）</h3>
+              <div class="case-metrics">
+                <span class="metric-tag gold">高收藏备用</span>
+                <span class="metric-tag">赞 3,823 / 评 314 / 藏 471 / 转 172</span>
+                <span class="metric-tag">时长 5分15秒</span>
+                <span class="metric-tag">2秒跳出 26% · 5秒完播 49%</span>
+              </div>
+            </div>
+            <div class="case-blocks">
+              <div class="case-block">
+                <div class="case-block-label">01 选题与人群处境</div>
+                二奢回收最痛的成交障碍是“急用钱变现时，最怕被同行看准软肋、趁火打劫狠压价”。我选取凌晨 1:00 湖南省肿瘤医院门外姐妹出包卖婚戒救急的真实案例，直击这一行业信任痛点。
+              </div>
+              <div class="case-block">
+                <div class="case-block-label">02 开头策划（画面 / 文案）</div>
+                深夜暗光街景 + 醒目黄字坐标「凌晨 1:00 湖南省肿瘤医院」+ 背影望向医院大楼，快速建立紧张感和真实感；文案切入共情：“在这个地方待了快 3 个月——凌晨医院姐妹出包救急，因为曾经自己淋过雨，就想给别人撑把伞。”
+              </div>
+              <div class="case-block">
+                <div class="case-block-label">03 内容结构设计</div>
+                凌晨医院高张力场景开场 → 车内私密见面（保护隐私）→ 逐件看包报价（迪奥托特、蒙田30）→ 聊天带出妹妹住院筹钱处境 → 拿卡地亚婚戒变现推向情绪高点 → 波总主动加价 + 安慰祝愿收尾。
+              </div>
+              <div class="case-block">
+                <div class="case-block-label">04 用户心理与互动结果</div>
+                用“凌晨随叫随到 + 车内护隐私 + 不压价反而主动加价”反行业潜规则，既引发强共情（3,823 赞、314 条暖心评论），更给急售卖家吃下定心丸（471 次收藏备用 + 急出闲置私信）。
+              </div>
+              <div class="case-block full">
+                <div class="case-block-label">05 复盘与人群验证 · 后续迭代</div>
+                成片核心触达 31–40 岁熟女/宝妈及湖南本地有闲置变现需求的女性群体，人群精准，没有跑偏。这条跑通后，我把里面的成交安全感提炼成“响应快 + 护隐私 + 价格稳”三大支柱，持续复用到后续的「入库退还遗留现金首饰」「透明抗压报价」系列中。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 商单大纲 -->
+    <section class="section" id="sec-outline">
+      <div class="sec-header">
+        <div>
+          <div class="sec-index">Chapter 06</div>
+          <h2 class="sec-title">商单内容大纲</h2>
+        </div>
+        <p class="sec-lead">
+          按「拿到 brief → 拆卖点与方向 → 先列大纲定节奏 → 痛点引入衔接卖点 → 结尾呼应与注意事项」的商单策划流程，结合湖南潮湿气候与账号核心女性受众（多集中在 100–200 元日用护理消费带），定制皮具防霉护理商单大纲。
+        </p>
+      </div>
+      <div class="frame-card">
+        <div class="frame-media" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="assets/outline_mindmap.jpg" alt="商单内容大纲思维导图" />
+        </div>
+        <div class="frame-body">
+          <div class="frame-title">杜波波收包 × 奢护家（皮具防霉护理套装）— 商单内容大纲 v1.0</div>
+          <div class="frame-sub">完整覆盖痛点引入、卖点自然植入、对比演示节奏与合规注意事项</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 选题库 -->
+    <section class="section" id="sec-topics">
+      <div class="sec-header">
+        <div>
+          <div class="sec-index">Chapter 07</div>
+          <h2 class="sec-title">二奢爆款选题库</h2>
+        </div>
+        <p class="sec-lead">
+          按「被看见（破圈拉新） / 被信任（专业拆账） / 被选择（展厅与置换转化）」三层漏斗搭建周更选题池，确保账号流量与商业转化动态平衡。
+        </p>
+      </div>
+      <div class="frame-card">
+        <div class="frame-media" onclick="openLightbox(this.querySelector('img').src)">
+          <img src="assets/topics_bitable.jpg" alt="二奢爆款选题库" />
+        </div>
+        <div class="frame-body">
+          <div class="frame-title">二奢爆款选题库（按转化漏斗阶段分组）</div>
+          <div class="frame-sub">直接服务于账号周更选题排期、开头钩子沉淀与系列化栏目规划</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 文案分镜脚本 -->
+    <section class="section" id="sec-scripts">
+      <div class="sec-header">
+        <div>
+          <div class="sec-index">Chapter 08</div>
+          <h2 class="sec-title">文案分镜脚本</h2>
+        </div>
+        <p class="sec-lead">
+          完整覆盖二奢实体店双边业务场景：左栏为 <strong>B2C 展厅现货通勤包实测</strong> 拍摄分镜表，右栏为 <strong>C2B 透明估价反到手刀</strong> 运营分镜脚本，清晰拆解景别运镜、画面细节、口播台词与后期转化埋点。
+        </p>
+      </div>
+      <div class="grid-2">
+        <div class="frame-card">
+          <div class="frame-media" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="assets/script_left_sheet.jpg" alt="1万内职场宝妈通勤包实测分镜脚本" />
+          </div>
+          <div class="frame-body">
+            <div class="frame-title">B2C 卖包 · 1万内职场宝妈通勤包实测分镜表</div>
+            <div class="frame-sub">镜号 / 景别构图 / 画面动作 / 运镜 / 口播 / 实拍道具 / 后期转化备注</div>
+          </div>
+        </div>
+        <div class="frame-card">
+          <div class="frame-media" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="assets/script_right_doc.jpg" alt="透明估价反到手刀运营分镜脚本" />
+          </div>
+          <div class="frame-body">
+            <div class="frame-title">C2B 收包 · 透明估价反到手刀运营分镜脚本</div>
+            <div class="frame-sub">镜号 / 景别运镜 / 画面细节 / 时长 / 口播 / 后期花字与转化埋点</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 素材库 -->
+    <section class="section" id="sec-assets">
+      <div class="sec-header">
+        <div>
+          <div class="sec-index">Chapter 09</div>
+          <h2 class="sec-title">素材库管理</h2>
+        </div>
+        <p class="sec-lead">
+          基于 Eagle 搭建日常短视频素材资产库（<strong>240 个文件 · 1.82 GB</strong>），分类沉淀二奢实拍片段、AI 动效库、B-ROLL、对标博主索引及白底商品叠图模板，显著压缩剪辑与包装耗时。
+        </p>
+      </div>
+      <div class="grid-2">
+        <div class="frame-card">
+          <div class="frame-media" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="assets/material_eagle_01.jpg" alt="Eagle素材库1" />
+          </div>
+          <div class="frame-body">
+            <div class="frame-title">二奢实拍片段、白底商品叠图与情绪贴纸</div>
+          </div>
+        </div>
+        <div class="frame-card">
+          <div class="frame-media" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="assets/material_eagle_02.jpg" alt="Eagle素材库2" />
+          </div>
+          <div class="frame-body">
+            <div class="frame-title">对标博主索引目录树与数据可视化动效参考</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 自研 AI 提效小工具（深黑奢金独立展区：真实原图 + 侧边简洁介绍） -->
+    <section class="tools-dark-section" id="sec-tools">
+      <div class="sec-header">
+        <div>
+          <div class="sec-index">Chapter 10 · Proprietary Tools</div>
+          <h2 class="sec-title">自研 AI 提效小工具</h2>
+        </div>
+        <p class="sec-lead">
+          围绕日常 IP 操盘中<strong>“资料分散、写稿易带 AI 味、实拍匀速提词易卡壳”</strong>三个真实痛点，自主开发了 2 款桌面端小工具。以下展示软件真实运行界面，点击原图可全屏查看细节。
+        </p>
+      </div>
+
+      <div class="tool-showcase">
+        <!-- 工具 01 -->
+        <div class="tool-row">
+          <div class="tool-shot" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="assets/tool_01_director_studio_raw.jpg" alt="IP编导工作台真实界面" />
+          </div>
+          <div class="tool-info">
+            <div>
+              <div class="tool-num">Tool 01 · Planning &amp; Script</div>
+              <h3 class="tool-name">IP 编导工作台</h3>
+            </div>
+            <p class="tool-summary">
+              把主理 IP 档案、竞品拆解库、选题池与口播草稿整合在一个本地桌面工作台里，日常调研、对标和出稿都在同一处完成。
+            </p>
+            <ul class="tool-bullets">
+              <li><strong>主理号与竞品库分档管理</strong>左侧清晰区分“我负责的 IP”与“竞品 IP 库”，资料、拆解报告与草稿互不串档。</li>
+              <li><strong>策划到出稿闭环</strong>串联重点总览、竞品总对比、有效评论筛选、选题池与脚本拍摄表，减少跨工具切换。</li>
+              <li><strong>内置钩子与去 AI 味规范</strong>直接挂载开头钩子库与去 AI 味规则，快速产出贴近真人口语的初稿。</li>
+            </ul>
+            <div class="tool-meta-tags">
+              <span class="tool-meta-tag">macOS 桌面端 + 本地 Web</span>
+              <span class="tool-meta-tag">直连本地 IP 知识库</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 工具 02 -->
+        <div class="tool-row reverse">
+          <div class="tool-info">
+            <div>
+              <div class="tool-num">Tool 02 · Production &amp; Shooting</div>
+              <h3 class="tool-name">跟读提词器</h3>
+            </div>
+            <p class="tool-summary">
+              专门解决实拍口播时“传统匀速提词器节奏死板、临场一卡壳就 NG”的问题，原生深色窗口可直接置顶贴近摄像头。
+            </p>
+            <ul class="tool-bullets">
+              <li><strong>读到哪跟到哪</strong>实时识别口播语音推进黄色焦点字，说话快慢完全由人掌控，眼神更自然。</li>
+              <li><strong>停顿自动冻结</strong>临场发挥或停顿喘气时字幕自动停住，续读瞬间无缝衔接，无需手按遥控器。</li>
+              <li><strong>一键粘贴 + 离线护隐私</strong>工作台出稿后剪贴板秒贴开拍，本机语音识别且不保存任何录音文件。</li>
+            </ul>
+            <div class="tool-meta-tags">
+              <span class="tool-meta-tag">Swift 原生 macOS 应用</span>
+              <span class="tool-meta-tag">窗口置顶 · 实时拾音监测</span>
+            </div>
+          </div>
+          <div class="tool-shot" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="assets/tool_02_readalong_prompter_raw.jpg" alt="跟读提词器真实原生窗口界面" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>唐懿 · 二奢 IP 编导作品集</span>
+    <span>点击任意图卡可全屏放大查看 · 右上角支持导出 PDF</span>
+  </footer>
+
+  <!-- 全屏高清灯箱 -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="关闭">×</button>
+    <img id="lightbox-img" src="" alt="大图预览" onclick="event.stopPropagation()" />
+  </div>
+
+  <script>
+    // 灯箱
+    function openLightbox(src) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Tab 切换
+    document.querySelectorAll('.tabs').forEach((group) => {
+      const buttons = group.querySelectorAll('.tab-btn');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.target;
+          buttons.forEach((b) => {
+            b.classList.remove('active');
+            const p = document.getElementById(b.dataset.target);
+            if (p) p.classList.remove('active');
+          });
+          btn.classList.add('active');
+          const targetPanel = document.getElementById(targetId);
+          if (targetPanel) targetPanel.classList.add('active');
+        });
+      });
+    });
+
+    // 阅读进度条 + 顶部导航高亮
+    const progressEl = document.getElementById('readProgress');
+    const navLinks = Array.from(document.querySelectorAll('#topNav a'));
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progressEl.style.width = Math.min(100, Math.max(0, pct)) + '%';
+
+      let current = sections[0]?.id;
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= 130) current = sec.id;
+      }
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+    }, { passive: true });
+
+    // 滚动优雅浮现（打印前强制全部显示，避免任何空白页）
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) en.target.classList.add('visible');
+      });
+    }, { threshold: 0.06 });
+    document.querySelectorAll('.section').forEach((sec) => io.observe(sec));
+    window.addEventListener('beforeprint', () => {
+      document.querySelectorAll('.section').forEach((sec) => sec.classList.add('visible'));
+    });
+  </script>
+</body>
+</html>
